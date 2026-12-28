@@ -1,0 +1,14 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99
+
+client.exe : client.o function.o
+	$(CC) client.o function.o -o client.exe
+
+function.o : function.c function.h
+	$(CC) $(CFLAGS) -c function.c
+
+client.o : client.c function.h
+	$(CC) $(CFLAGS) -c client.c
+
+clean:
+	rm -f *.o client.exe

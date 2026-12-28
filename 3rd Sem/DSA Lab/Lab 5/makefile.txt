@@ -1,0 +1,28 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -pedantic
+
+OBJS = clist.o josephus.o
+TARGETS = step1 step2
+
+all: $(TARGETS)
+
+clist.o: clist.c clist.h
+	$(CC) $(CFLAGS) -c clist.c
+
+josephus.o: josephus.c josephus.h clist.h
+	$(CC) $(CFLAGS) -c josephus.c
+
+step1: step1_client.o $(OBJS)
+	$(CC) $(CFLAGS) -o step1 step1_client.o $(OBJS)
+
+step2: step2_client.o $(OBJS)
+	$(CC) $(CFLAGS) -o step2 step2_client.o $(OBJS)
+
+step1_client.o: step1_client.c clist.h josephus.h
+	$(CC) $(CFLAGS) -c step1_client.c
+
+step2_client.o: step2_client.c clist.h josephus.h
+	$(CC) $(CFLAGS) -c step2_client.c
+
+clean:
+	rm -f *.o $(TARGETS)

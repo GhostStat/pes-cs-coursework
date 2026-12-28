@@ -1,0 +1,8 @@
+# Compile
+iverilog -o <output_executable> <design_file>.v <testbench_file>.v
+
+# Execute
+vvp <output_executable>
+
+# View Waveform
+gtkwave <dumpfile_name>.vcd

@@ -1,0 +1,14 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99
+
+client.exe : client_2.o heap.o
+	$(CC) client_2.o heap.o -o client.exe
+
+heap.o : heap.c heap.h
+	$(CC) $(CFLAGS) -c heap.c
+
+client_2.o : client_2.c heap.h
+	$(CC) $(CFLAGS) -c client_2.c
+
+clean:
+	rm -f *.o client.exe

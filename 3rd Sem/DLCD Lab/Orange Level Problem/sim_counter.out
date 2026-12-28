@@ -1,0 +1,632 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision - 12;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_0113AA08 .scope module, "tb_top_counter_7seg" "tb_top_counter_7seg" 2 3;
+ .timescale -9 -12;
+v011766B0_0 .var "clk", 0 0;
+v01176708_0 .net "count", 3 0, v01175BF0_0; 1 drivers
+v011769C8_0 .var "reset", 0 0;
+v01176AD0_0 .var "run", 0 0;
+RS_0113F83C/0/0 .resolv tri, L_01177628, L_01177520, L_011772B8, L_01177940;
+RS_0113F83C/0/4 .resolv tri, L_011775D0, L_01177310, L_01177680, C4<zzzzzzz>;
+RS_0113F83C .resolv tri, RS_0113F83C/0/0, RS_0113F83C/0/4, C4<zzzzzzz>, C4<zzzzzzz>;
+v01176760_0 .net8 "seg", 6 0, RS_0113F83C; 7 drivers
+S_0113B068 .scope module, "uut" "top_counter_7seg" 2 11, 3 1, S_0113AA08;
+ .timescale 0 0;
+v01175F60_0 .net "clk", 0 0, v011766B0_0; 1 drivers
+v01175FB8_0 .alias "count", 3 0, v01176708_0;
+v01176FF8_0 .net "reset", 0 0, v011769C8_0; 1 drivers
+v01176C30_0 .net "run", 0 0, v01176AD0_0; 1 drivers
+v01176A20_0 .alias "seg", 6 0, v01176760_0;
+S_0113B0F0 .scope module, "u_counter" "run_hold_counter" 3 9, 4 1, S_0113B068;
+ .timescale 0 0;
+L_01129BF0 .functor NOT 1, L_011767B8, C4<0>, C4<0>, C4<0>;
+L_01129AD8 .functor XOR 1, L_01176D38, L_01176A78, C4<0>, C4<0>;
+L_01178DF0 .functor AND 1, L_01176D90, L_01176EF0, C4<1>, C4<1>;
+L_01178C68 .functor XOR 1, L_01176868, L_01178DF0, C4<0>, C4<0>;
+L_01178B50 .functor AND 1, L_011768C0, L_01176B28, C4<1>, C4<1>;
+L_01178B88 .functor AND 1, L_01178B50, L_01176E40, C4<1>, C4<1>;
+L_01178D80 .functor XOR 1, L_01176810, L_01178B88, C4<0>, C4<0>;
+L_01178CA0 .functor AND 1, v01176AD0_0, L_01176F48, C4<1>, C4<1>;
+L_01178A00 .functor NOT 1, v01176AD0_0, C4<0>, C4<0>, C4<0>;
+L_011787D0 .functor AND 1, L_01178A00, L_01176FA0, C4<1>, C4<1>;
+L_011788E8 .functor OR 1, L_01178CA0, L_011787D0, C4<0>, C4<0>;
+L_01178BF8 .functor AND 1, v01176AD0_0, L_011770A8, C4<1>, C4<1>;
+L_01178AA8 .functor NOT 1, v01176AD0_0, C4<0>, C4<0>, C4<0>;
+L_01178CD8 .functor AND 1, L_01178AA8, L_01176BD8, C4<1>, C4<1>;
+L_01129C28 .functor OR 1, L_01178BF8, L_01178CD8, C4<0>, C4<0>;
+L_01179088 .functor AND 1, v01176AD0_0, L_01176C88, C4<1>, C4<1>;
+L_01179328 .functor NOT 1, v01176AD0_0, C4<0>, C4<0>, C4<0>;
+L_01179408 .functor AND 1, L_01179328, L_01176CE0, C4<1>, C4<1>;
+L_01179440 .functor OR 1, L_01179088, L_01179408, C4<0>, C4<0>;
+L_01179478 .functor AND 1, v01176AD0_0, L_01177470, C4<1>, C4<1>;
+L_011796A8 .functor NOT 1, v01176AD0_0, C4<0>, C4<0>, C4<0>;
+L_011790F8 .functor AND 1, L_011796A8, L_01177418, C4<1>, C4<1>;
+L_01179280 .functor OR 1, L_01179478, L_011790F8, C4<0>, C4<0>;
+RS_0113F854 .resolv tri, L_01176B80, L_01177050, L_01177100, L_01177158;
+v011755C0_0 .net8 "D", 3 0, RS_0113F854; 4 drivers
+v01174EE0_0 .net *"_s11", 0 0, L_01176A78; 1 drivers
+v01174F38_0 .net *"_s12", 0 0, L_01129AD8; 1 drivers
+v01175880_0 .net *"_s17", 0 0, L_01176868; 1 drivers
+v01175098_0 .net *"_s19", 0 0, L_01176D90; 1 drivers
+v01175358_0 .net *"_s21", 0 0, L_01176EF0; 1 drivers
+v011754B8_0 .net *"_s22", 0 0, L_01178DF0; 1 drivers
+v01175828_0 .net *"_s24", 0 0, L_01178C68; 1 drivers
+v01175148_0 .net *"_s29", 0 0, L_01176810; 1 drivers
+v01174F90_0 .net *"_s3", 0 0, L_011767B8; 1 drivers
+v011751A0_0 .net *"_s31", 0 0, L_011768C0; 1 drivers
+v01175670_0 .net *"_s33", 0 0, L_01176B28; 1 drivers
+v01175778_0 .net *"_s34", 0 0, L_01178B50; 1 drivers
+v011751F8_0 .net *"_s37", 0 0, L_01176E40; 1 drivers
+v01175250_0 .net *"_s38", 0 0, L_01178B88; 1 drivers
+v01175460_0 .net *"_s4", 0 0, L_01129BF0; 1 drivers
+v01175040_0 .net *"_s40", 0 0, L_01178D80; 1 drivers
+v01175618_0 .net *"_s45", 0 0, L_01176F48; 1 drivers
+v011756C8_0 .net *"_s46", 0 0, L_01178CA0; 1 drivers
+v01175720_0 .net *"_s48", 0 0, L_01178A00; 1 drivers
+v011757D0_0 .net *"_s51", 0 0, L_01176FA0; 1 drivers
+v01175930_0 .net *"_s52", 0 0, L_011787D0; 1 drivers
+v01175C48_0 .net *"_s54", 0 0, L_011788E8; 1 drivers
+v01176010_0 .net *"_s59", 0 0, L_011770A8; 1 drivers
+v011761C8_0 .net *"_s60", 0 0, L_01178BF8; 1 drivers
+v01175988_0 .net *"_s62", 0 0, L_01178AA8; 1 drivers
+v011759E0_0 .net *"_s65", 0 0, L_01176BD8; 1 drivers
+v01175F08_0 .net *"_s66", 0 0, L_01178CD8; 1 drivers
+v01175CA0_0 .net *"_s68", 0 0, L_01129C28; 1 drivers
+v01175AE8_0 .net *"_s73", 0 0, L_01176C88; 1 drivers
+v01175A38_0 .net *"_s74", 0 0, L_01179088; 1 drivers
+v01175B98_0 .net *"_s76", 0 0, L_01179328; 1 drivers
+v01176220_0 .net *"_s79", 0 0, L_01176CE0; 1 drivers
+v01175CF8_0 .net *"_s80", 0 0, L_01179408; 1 drivers
+v01176068_0 .net *"_s82", 0 0, L_01179440; 1 drivers
+v011760C0_0 .net *"_s87", 0 0, L_01177470; 1 drivers
+v01176118_0 .net *"_s88", 0 0, L_01179478; 1 drivers
+v01175D50_0 .net *"_s9", 0 0, L_01176D38; 1 drivers
+v01175DA8_0 .net *"_s90", 0 0, L_011796A8; 1 drivers
+v01176278_0 .net *"_s93", 0 0, L_01177418; 1 drivers
+v01176170_0 .net *"_s94", 0 0, L_011790F8; 1 drivers
+v01175B40_0 .net *"_s96", 0 0, L_01179280; 1 drivers
+v01175A90_0 .alias "clk", 0 0, v01175F60_0;
+v01175BF0_0 .var "count", 3 0;
+RS_0113FC5C .resolv tri, L_01176918, L_01176970, L_01176E98, L_01176DE8;
+v01175E00_0 .net8 "inc_count", 3 0, RS_0113FC5C; 4 drivers
+v01175E58_0 .alias "reset", 0 0, v01176FF8_0;
+v01175EB0_0 .alias "run", 0 0, v01176C30_0;
+E_01137EC0 .event posedge, v01175A90_0;
+L_01176918 .part/pv L_01129BF0, 0, 1, 4;
+L_011767B8 .part v01175BF0_0, 0, 1;
+L_01176970 .part/pv L_01129AD8, 1, 1, 4;
+L_01176D38 .part v01175BF0_0, 1, 1;
+L_01176A78 .part v01175BF0_0, 0, 1;
+L_01176E98 .part/pv L_01178C68, 2, 1, 4;
+L_01176868 .part v01175BF0_0, 2, 1;
+L_01176D90 .part v01175BF0_0, 1, 1;
+L_01176EF0 .part v01175BF0_0, 0, 1;
+L_01176DE8 .part/pv L_01178D80, 3, 1, 4;
+L_01176810 .part v01175BF0_0, 3, 1;
+L_011768C0 .part v01175BF0_0, 2, 1;
+L_01176B28 .part v01175BF0_0, 1, 1;
+L_01176E40 .part v01175BF0_0, 0, 1;
+L_01176B80 .part/pv L_011788E8, 0, 1, 4;
+L_01176F48 .part RS_0113FC5C, 0, 1;
+L_01176FA0 .part v01175BF0_0, 0, 1;
+L_01177050 .part/pv L_01129C28, 1, 1, 4;
+L_011770A8 .part RS_0113FC5C, 1, 1;
+L_01176BD8 .part v01175BF0_0, 1, 1;
+L_01177100 .part/pv L_01179440, 2, 1, 4;
+L_01176C88 .part RS_0113FC5C, 2, 1;
+L_01176CE0 .part v01175BF0_0, 2, 1;
+L_01177158 .part/pv L_01179280, 3, 1, 4;
+L_01177470 .part RS_0113FC5C, 3, 1;
+L_01177418 .part v01175BF0_0, 3, 1;
+S_0113ADC0 .scope module, "u_decoder" "hex_to_7seg" 3 16, 5 1, S_0113B068;
+ .timescale 0 0;
+L_011795C8 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_01179130 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_011791D8 .functor AND 1, L_011795C8, L_01179130, C4<1>, C4<1>;
+L_011792B8 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_01179750 .functor AND 1, L_011791D8, L_011792B8, C4<1>, C4<1>;
+L_01178B18 .functor AND 1, L_01179750, L_011774C8, C4<1>, C4<1>;
+L_01179890 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_011799E0 .functor AND 1, L_01179890, L_011771B0, C4<1>, C4<1>;
+L_01179A50 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_01179CF0 .functor AND 1, L_011799E0, L_01179A50, C4<1>, C4<1>;
+L_011798C8 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_01179D60 .functor AND 1, L_01179CF0, L_011798C8, C4<1>, C4<1>;
+L_01179A88 .functor OR 1, L_01178B18, L_01179D60, C4<0>, C4<0>;
+L_01179DD0 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_01179900 .functor AND 1, L_01177C58, L_01179DD0, C4<1>, C4<1>;
+L_01179B68 .functor AND 1, L_01179900, L_01177C00, C4<1>, C4<1>;
+L_01179D98 .functor AND 1, L_01179B68, L_011774C8, C4<1>, C4<1>;
+L_01179C48 .functor OR 1, L_01179A88, L_01179D98, C4<0>, C4<0>;
+L_01179D28 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_01179E08 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_01179938 .functor AND 1, L_01179D28, L_01179E08, C4<1>, C4<1>;
+L_01179EB0 .functor AND 1, L_01179938, L_011774C8, C4<1>, C4<1>;
+L_01179EE8 .functor OR 1, L_01179C48, L_01179EB0, C4<0>, C4<0>;
+L_0117A140 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117A4C0 .functor AND 1, L_0117A140, L_011771B0, C4<1>, C4<1>;
+L_0117A098 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117A6B8 .functor AND 1, L_0117A4C0, L_0117A098, C4<1>, C4<1>;
+L_0117A028 .functor AND 1, L_0117A6B8, L_011774C8, C4<1>, C4<1>;
+L_0117A338 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117A488 .functor AND 1, L_0117A338, L_011771B0, C4<1>, C4<1>;
+L_0117A3A8 .functor AND 1, L_0117A488, L_01177C00, C4<1>, C4<1>;
+L_0117A1B0 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117A4F8 .functor AND 1, L_0117A3A8, L_0117A1B0, C4<1>, C4<1>;
+L_0117A2C8 .functor OR 1, L_0117A028, L_0117A4F8, C4<0>, C4<0>;
+L_0117A5A0 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117A290 .functor AND 1, L_01177C58, L_0117A5A0, C4<1>, C4<1>;
+L_0117A418 .functor AND 1, L_0117A290, L_01177C00, C4<1>, C4<1>;
+L_0117A1E8 .functor AND 1, L_0117A418, L_011774C8, C4<1>, C4<1>;
+L_0117A258 .functor OR 1, L_0117A2C8, L_0117A1E8, C4<0>, C4<0>;
+L_0117A728 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117A760 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117A6F0 .functor AND 1, L_0117A728, L_0117A760, C4<1>, C4<1>;
+L_0117A830 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117AC90 .functor AND 1, L_0117A6F0, L_0117A830, C4<1>, C4<1>;
+L_0117ADE0 .functor OR 1, L_0117A258, L_0117AC90, C4<0>, C4<0>;
+L_0117A8A0 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117AE18 .functor AND 1, L_0117A8A0, L_01177C00, C4<1>, C4<1>;
+L_0117A868 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117AC58 .functor AND 1, L_0117AE18, L_0117A868, C4<1>, C4<1>;
+L_0117A7F8 .functor OR 1, L_0117ADE0, L_0117AC58, C4<0>, C4<0>;
+L_0117AA98 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117A910 .functor AND 1, L_0117AA98, L_01177C00, C4<1>, C4<1>;
+L_0117ABB0 .functor AND 1, L_0117A910, L_011774C8, C4<1>, C4<1>;
+L_0117A9B8 .functor OR 1, L_0117A7F8, L_0117ABB0, C4<0>, C4<0>;
+L_0117AAD0 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117AB40 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117AF68 .functor AND 1, L_0117AAD0, L_0117AB40, C4<1>, C4<1>;
+L_0117B9F0 .functor AND 1, L_0117AF68, L_01177C00, C4<1>, C4<1>;
+L_0117B5C8 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117BAD0 .functor AND 1, L_0117B9F0, L_0117B5C8, C4<1>, C4<1>;
+L_0117B520 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117B750 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117B7C0 .functor AND 1, L_0117B520, L_0117B750, C4<1>, C4<1>;
+L_0117BA28 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117B868 .functor AND 1, L_0117B7C0, L_0117BA28, C4<1>, C4<1>;
+L_0117B910 .functor OR 1, L_0117BAD0, L_0117B868, C4<0>, C4<0>;
+L_0117B638 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117B6E0 .functor AND 1, L_0117B638, L_01177C00, C4<1>, C4<1>;
+L_0117B478 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117B440 .functor AND 1, L_0117B6E0, L_0117B478, C4<1>, C4<1>;
+L_0117B830 .functor OR 1, L_0117B910, L_0117B440, C4<0>, C4<0>;
+L_0117B590 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117B4E8 .functor AND 1, L_0117B590, L_01177C00, C4<1>, C4<1>;
+L_0117B670 .functor AND 1, L_0117B4E8, L_011774C8, C4<1>, C4<1>;
+L_0117BB08 .functor OR 1, L_0117B830, L_0117B670, C4<0>, C4<0>;
+L_0117C268 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117C2D8 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117BFC8 .functor AND 1, L_0117C268, L_0117C2D8, C4<1>, C4<1>;
+L_0117BC48 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117BCF0 .functor AND 1, L_0117BFC8, L_0117BC48, C4<1>, C4<1>;
+L_0117C000 .functor AND 1, L_0117BCF0, L_011774C8, C4<1>, C4<1>;
+L_0117C038 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117BF90 .functor AND 1, L_0117C038, L_011771B0, C4<1>, C4<1>;
+L_0117BD98 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117BE40 .functor AND 1, L_0117BF90, L_0117BD98, C4<1>, C4<1>;
+L_0117BF20 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117BF58 .functor AND 1, L_0117BE40, L_0117BF20, C4<1>, C4<1>;
+L_0117C0E0 .functor OR 1, L_0117C000, L_0117BF58, C4<0>, C4<0>;
+L_0117C188 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117C310 .functor AND 1, L_0117C188, L_011771B0, C4<1>, C4<1>;
+L_0117C380 .functor AND 1, L_0117C310, L_01177C00, C4<1>, C4<1>;
+L_0117CA58 .functor AND 1, L_0117C380, L_011774C8, C4<1>, C4<1>;
+L_0117C9E8 .functor OR 1, L_0117C0E0, L_0117CA58, C4<0>, C4<0>;
+L_0117C8D0 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117CF28 .functor AND 1, L_01177C58, L_0117C8D0, C4<1>, C4<1>;
+L_0117CA90 .functor AND 1, L_0117CF28, L_01177C00, C4<1>, C4<1>;
+L_0117C898 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117CF60 .functor AND 1, L_0117CA90, L_0117C898, C4<1>, C4<1>;
+L_0117CC88 .functor OR 1, L_0117C9E8, L_0117CF60, C4<0>, C4<0>;
+L_0117C9B0 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117CAC8 .functor AND 1, L_0117C9B0, L_01177C00, C4<1>, C4<1>;
+L_0117CC18 .functor AND 1, L_0117CAC8, L_011774C8, C4<1>, C4<1>;
+L_0117CEB8 .functor OR 1, L_0117CC88, L_0117CC18, C4<0>, C4<0>;
+L_0117CB38 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117CC50 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117CF98 .functor AND 1, L_0117CB38, L_0117CC50, C4<1>, C4<1>;
+L_0117C230 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117DE60 .functor AND 1, L_0117CF98, L_0117C230, C4<1>, C4<1>;
+L_0117DF78 .functor AND 1, L_0117DE60, L_011774C8, C4<1>, C4<1>;
+L_0117DDF0 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117DD48 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117DAA8 .functor AND 1, L_0117DDF0, L_0117DD48, C4<1>, C4<1>;
+L_0117DD10 .functor AND 1, L_0117DAA8, L_01177C00, C4<1>, C4<1>;
+L_0117DBC0 .functor AND 1, L_0117DD10, L_011774C8, C4<1>, C4<1>;
+L_0117D990 .functor OR 1, L_0117DF78, L_0117DBC0, C4<0>, C4<0>;
+L_0117DCA0 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117DA00 .functor AND 1, L_0117DCA0, L_011771B0, C4<1>, C4<1>;
+L_0117DA38 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117DB18 .functor AND 1, L_0117DA00, L_0117DA38, C4<1>, C4<1>;
+L_0117DED0 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117DB50 .functor AND 1, L_0117DB18, L_0117DED0, C4<1>, C4<1>;
+L_0117DD80 .functor OR 1, L_0117D990, L_0117DB50, C4<0>, C4<0>;
+L_0117DFE8 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117E138 .functor AND 1, L_0117DFE8, L_011771B0, C4<1>, C4<1>;
+L_0117E058 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117E100 .functor AND 1, L_0117E138, L_0117E058, C4<1>, C4<1>;
+L_0117E0C8 .functor AND 1, L_0117E100, L_011774C8, C4<1>, C4<1>;
+L_0117D728 .functor OR 1, L_0117DD80, L_0117E0C8, C4<0>, C4<0>;
+L_0117D530 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117D370 .functor AND 1, L_0117D530, L_011771B0, C4<1>, C4<1>;
+L_0117D808 .functor AND 1, L_0117D370, L_01177C00, C4<1>, C4<1>;
+L_0117D488 .functor AND 1, L_0117D808, L_011774C8, C4<1>, C4<1>;
+L_0117D6F0 .functor OR 1, L_0117D728, L_0117D488, C4<0>, C4<0>;
+L_0117D4C0 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117D5D8 .functor AND 1, L_01177C58, L_0117D4C0, C4<1>, C4<1>;
+L_0117D2C8 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117D258 .functor AND 1, L_0117D5D8, L_0117D2C8, C4<1>, C4<1>;
+L_0117D648 .functor AND 1, L_0117D258, L_011774C8, C4<1>, C4<1>;
+L_0117D760 .functor OR 1, L_0117D6F0, L_0117D648, C4<0>, C4<0>;
+L_0117D290 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117D3E0 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117D450 .functor AND 1, L_0117D290, L_0117D3E0, C4<1>, C4<1>;
+L_0117E938 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117E4A0 .functor AND 1, L_0117D450, L_0117E938, C4<1>, C4<1>;
+L_0117E858 .functor AND 1, L_0117E4A0, L_011774C8, C4<1>, C4<1>;
+L_0117E5B8 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117E580 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117EB68 .functor AND 1, L_0117E5B8, L_0117E580, C4<1>, C4<1>;
+L_0117E900 .functor AND 1, L_0117EB68, L_01177C00, C4<1>, C4<1>;
+L_0117E660 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117EA50 .functor AND 1, L_0117E900, L_0117E660, C4<1>, C4<1>;
+L_0117EAF8 .functor OR 1, L_0117E858, L_0117EA50, C4<0>, C4<0>;
+L_0117E4D8 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117E698 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117E510 .functor AND 1, L_0117E4D8, L_0117E698, C4<1>, C4<1>;
+L_0117E7B0 .functor AND 1, L_0117E510, L_01177C00, C4<1>, C4<1>;
+L_0117E970 .functor AND 1, L_0117E7B0, L_011774C8, C4<1>, C4<1>;
+L_0117EA18 .functor OR 1, L_0117EAF8, L_0117E970, C4<0>, C4<0>;
+L_0117F038 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117EBA0 .functor AND 1, L_0117F038, L_011771B0, C4<1>, C4<1>;
+L_0117F000 .functor AND 1, L_0117EBA0, L_01177C00, C4<1>, C4<1>;
+L_0117EFC8 .functor AND 1, L_0117F000, L_011774C8, C4<1>, C4<1>;
+L_0117F0A8 .functor OR 1, L_0117EA18, L_0117EFC8, C4<0>, C4<0>;
+L_0117F188 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_0117F118 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117ED60 .functor AND 1, L_0117F188, L_0117F118, C4<1>, C4<1>;
+L_0117F1C0 .functor AND 1, L_0117ED60, L_011774C8, C4<1>, C4<1>;
+L_0117F1F8 .functor OR 1, L_0117F0A8, L_0117F1C0, C4<0>, C4<0>;
+L_0117ECF0 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_0117EC80 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_0117ED28 .functor AND 1, L_0117ECF0, L_0117EC80, C4<1>, C4<1>;
+L_0117F428 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_0117F2A0 .functor AND 1, L_0117ED28, L_0117F428, C4<1>, C4<1>;
+L_0117F348 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_0117F3B8 .functor AND 1, L_0117F2A0, L_0117F348, C4<1>, C4<1>;
+L_011805E0 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_01180260 .functor NOT 1, L_011771B0, C4<0>, C4<0>, C4<0>;
+L_011801F0 .functor AND 1, L_011805E0, L_01180260, C4<1>, C4<1>;
+L_01180110 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_011804C8 .functor AND 1, L_011801F0, L_01180110, C4<1>, C4<1>;
+L_01180378 .functor AND 1, L_011804C8, L_011774C8, C4<1>, C4<1>;
+L_011800D8 .functor OR 1, L_0117F3B8, L_01180378, C4<0>, C4<0>;
+L_01180148 .functor NOT 1, L_01177C58, C4<0>, C4<0>, C4<0>;
+L_011806F8 .functor AND 1, L_01180148, L_011771B0, C4<1>, C4<1>;
+L_01180538 .functor AND 1, L_011806F8, L_01177C00, C4<1>, C4<1>;
+L_01180618 .functor AND 1, L_01180538, L_011774C8, C4<1>, C4<1>;
+L_011806C0 .functor OR 1, L_011800D8, L_01180618, C4<0>, C4<0>;
+L_011803E8 .functor AND 1, L_01177C58, L_011771B0, C4<1>, C4<1>;
+L_01180228 .functor NOT 1, L_01177C00, C4<0>, C4<0>, C4<0>;
+L_01180298 .functor AND 1, L_011803E8, L_01180228, C4<1>, C4<1>;
+L_01180730 .functor NOT 1, L_011774C8, C4<0>, C4<0>, C4<0>;
+L_01180420 .functor AND 1, L_01180298, L_01180730, C4<1>, C4<1>;
+L_01180998 .functor OR 1, L_011806C0, L_01180420, C4<0>, C4<0>;
+v01138E50_0 .net "Q0", 0 0, L_011774C8; 1 drivers
+v01138EA8_0 .net "Q1", 0 0, L_01177C00; 1 drivers
+v011389D8_0 .net "Q2", 0 0, L_011771B0; 1 drivers
+v01138980_0 .net "Q3", 0 0, L_01177C58; 1 drivers
+v01139060_0 .net *"_s10", 0 0, L_011795C8; 1 drivers
+v01138F00_0 .net *"_s100", 0 0, L_0117A6F0; 1 drivers
+v01138878_0 .net *"_s102", 0 0, L_0117A830; 1 drivers
+v01138C98_0 .net *"_s104", 0 0, L_0117AC90; 1 drivers
+v01138DA0_0 .net *"_s106", 0 0, L_0117ADE0; 1 drivers
+v01139218_0 .net *"_s108", 0 0, L_0117A8A0; 1 drivers
+v01138CF0_0 .net *"_s110", 0 0, L_0117AE18; 1 drivers
+v011392C8_0 .net *"_s112", 0 0, L_0117A868; 1 drivers
+v01139270_0 .net *"_s114", 0 0, L_0117AC58; 1 drivers
+v011388D0_0 .net *"_s116", 0 0, L_0117A7F8; 1 drivers
+v01138D48_0 .net *"_s118", 0 0, L_0117AA98; 1 drivers
+v01138DF8_0 .net *"_s12", 0 0, L_01179130; 1 drivers
+v01138F58_0 .net *"_s120", 0 0, L_0117A910; 1 drivers
+v01139320_0 .net *"_s122", 0 0, L_0117ABB0; 1 drivers
+v01138A88_0 .net *"_s124", 0 0, L_0117A9B8; 1 drivers
+v01138FB0_0 .net *"_s126", 0 0, C4<0>; 1 drivers
+v01139168_0 .net *"_s128", 0 0, C4<1>; 1 drivers
+v011390B8_0 .net *"_s130", 0 0, L_01177730; 1 drivers
+v01138928_0 .net *"_s134", 0 0, L_0117AAD0; 1 drivers
+v01138AE0_0 .net *"_s136", 0 0, L_0117AB40; 1 drivers
+v01138B90_0 .net *"_s138", 0 0, L_0117AF68; 1 drivers
+v01139530_0 .net *"_s14", 0 0, L_011791D8; 1 drivers
+v011393D0_0 .net *"_s140", 0 0, L_0117B9F0; 1 drivers
+v01139428_0 .net *"_s142", 0 0, L_0117B5C8; 1 drivers
+v01139480_0 .net *"_s144", 0 0, L_0117BAD0; 1 drivers
+v011395E0_0 .net *"_s146", 0 0, L_0117B520; 1 drivers
+v01139638_0 .net *"_s148", 0 0, L_0117B750; 1 drivers
+v011397F0_0 .net *"_s150", 0 0, L_0117B7C0; 1 drivers
+v011396E8_0 .net *"_s152", 0 0, L_0117BA28; 1 drivers
+v01139378_0 .net *"_s154", 0 0, L_0117B868; 1 drivers
+v01139690_0 .net *"_s156", 0 0, L_0117B910; 1 drivers
+v011394D8_0 .net *"_s158", 0 0, L_0117B638; 1 drivers
+v01139740_0 .net *"_s16", 0 0, L_011792B8; 1 drivers
+v01139588_0 .net *"_s160", 0 0, L_0117B6E0; 1 drivers
+v01139798_0 .net *"_s162", 0 0, L_0117B478; 1 drivers
+v01171518_0 .net *"_s164", 0 0, L_0117B440; 1 drivers
+v01171410_0 .net *"_s166", 0 0, L_0117B830; 1 drivers
+v011710F8_0 .net *"_s168", 0 0, L_0117B590; 1 drivers
+v01171780_0 .net *"_s170", 0 0, L_0117B4E8; 1 drivers
+v01171990_0 .net *"_s172", 0 0, L_0117B670; 1 drivers
+v011711A8_0 .net *"_s174", 0 0, L_0117BB08; 1 drivers
+v01171A98_0 .net *"_s176", 0 0, C4<0>; 1 drivers
+v01171308_0 .net *"_s178", 0 0, C4<1>; 1 drivers
+v011717D8_0 .net *"_s18", 0 0, L_01179750; 1 drivers
+v01171360_0 .net *"_s180", 0 0, L_01177578; 1 drivers
+v01171938_0 .net *"_s184", 0 0, L_0117C268; 1 drivers
+v01171048_0 .net *"_s186", 0 0, L_0117C2D8; 1 drivers
+v01171A40_0 .net *"_s188", 0 0, L_0117BFC8; 1 drivers
+v01171468_0 .net *"_s190", 0 0, L_0117BC48; 1 drivers
+v01171570_0 .net *"_s192", 0 0, L_0117BCF0; 1 drivers
+v01171728_0 .net *"_s194", 0 0, L_0117C000; 1 drivers
+v011710A0_0 .net *"_s196", 0 0, L_0117C038; 1 drivers
+v011714C0_0 .net *"_s198", 0 0, L_0117BF90; 1 drivers
+v01171830_0 .net *"_s20", 0 0, L_01178B18; 1 drivers
+v01171258_0 .net *"_s200", 0 0, L_0117BD98; 1 drivers
+v011719E8_0 .net *"_s202", 0 0, L_0117BE40; 1 drivers
+v011713B8_0 .net *"_s204", 0 0, L_0117BF20; 1 drivers
+v01171620_0 .net *"_s206", 0 0, L_0117BF58; 1 drivers
+v011715C8_0 .net *"_s208", 0 0, L_0117C0E0; 1 drivers
+v01171678_0 .net *"_s210", 0 0, L_0117C188; 1 drivers
+v011716D0_0 .net *"_s212", 0 0, L_0117C310; 1 drivers
+v01171AF0_0 .net *"_s214", 0 0, L_0117C380; 1 drivers
+v01171150_0 .net *"_s216", 0 0, L_0117CA58; 1 drivers
+v01171888_0 .net *"_s218", 0 0, L_0117C9E8; 1 drivers
+v011718E0_0 .net *"_s22", 0 0, L_01179890; 1 drivers
+v01171200_0 .net *"_s220", 0 0, L_0117C8D0; 1 drivers
+v011712B0_0 .net *"_s222", 0 0, L_0117CF28; 1 drivers
+v01171F68_0 .net *"_s224", 0 0, L_0117CA90; 1 drivers
+v01171CA8_0 .net *"_s226", 0 0, L_0117C898; 1 drivers
+v01171FC0_0 .net *"_s228", 0 0, L_0117CF60; 1 drivers
+v01171D00_0 .net *"_s230", 0 0, L_0117CC88; 1 drivers
+v01171BF8_0 .net *"_s232", 0 0, L_0117C9B0; 1 drivers
+v01171B48_0 .net *"_s234", 0 0, L_0117CAC8; 1 drivers
+v01171BA0_0 .net *"_s236", 0 0, L_0117CC18; 1 drivers
+v01171D58_0 .net *"_s238", 0 0, L_0117CEB8; 1 drivers
+v01171F10_0 .net *"_s24", 0 0, L_011799E0; 1 drivers
+v01171DB0_0 .net *"_s240", 0 0, C4<0>; 1 drivers
+v01171C50_0 .net *"_s242", 0 0, C4<1>; 1 drivers
+v01171E08_0 .net *"_s244", 0 0, L_01177788; 1 drivers
+v01171E60_0 .net *"_s248", 0 0, L_0117CB38; 1 drivers
+v01171EB8_0 .net *"_s250", 0 0, L_0117CC50; 1 drivers
+v01172730_0 .net *"_s252", 0 0, L_0117CF98; 1 drivers
+v011720A8_0 .net *"_s254", 0 0, L_0117C230; 1 drivers
+v011725D0_0 .net *"_s256", 0 0, L_0117DE60; 1 drivers
+v011724C8_0 .net *"_s258", 0 0, L_0117DF78; 1 drivers
+v01172310_0 .net *"_s26", 0 0, L_01179A50; 1 drivers
+v01172788_0 .net *"_s260", 0 0, L_0117DDF0; 1 drivers
+v01172208_0 .net *"_s262", 0 0, L_0117DD48; 1 drivers
+v01172AF8_0 .net *"_s264", 0 0, L_0117DAA8; 1 drivers
+v01172520_0 .net *"_s266", 0 0, L_0117DD10; 1 drivers
+v01172628_0 .net *"_s268", 0 0, L_0117DBC0; 1 drivers
+v01172050_0 .net *"_s270", 0 0, L_0117D990; 1 drivers
+v01172578_0 .net *"_s272", 0 0, L_0117DCA0; 1 drivers
+v01172470_0 .net *"_s274", 0 0, L_0117DA00; 1 drivers
+v011727E0_0 .net *"_s276", 0 0, L_0117DA38; 1 drivers
+v01172680_0 .net *"_s278", 0 0, L_0117DB18; 1 drivers
+v011726D8_0 .net *"_s28", 0 0, L_01179CF0; 1 drivers
+v01172100_0 .net *"_s280", 0 0, L_0117DED0; 1 drivers
+v01172368_0 .net *"_s282", 0 0, L_0117DB50; 1 drivers
+v011723C0_0 .net *"_s284", 0 0, L_0117DD80; 1 drivers
+v011722B8_0 .net *"_s286", 0 0, L_0117DFE8; 1 drivers
+v01172890_0 .net *"_s288", 0 0, L_0117E138; 1 drivers
+v01172940_0 .net *"_s290", 0 0, L_0117E058; 1 drivers
+v01172838_0 .net *"_s292", 0 0, L_0117E100; 1 drivers
+v01172AA0_0 .net *"_s294", 0 0, L_0117E0C8; 1 drivers
+v011729F0_0 .net *"_s296", 0 0, L_0117D728; 1 drivers
+v01172418_0 .net *"_s298", 0 0, L_0117D530; 1 drivers
+v01172158_0 .net *"_s30", 0 0, L_011798C8; 1 drivers
+v011728E8_0 .net *"_s300", 0 0, L_0117D370; 1 drivers
+v01172998_0 .net *"_s302", 0 0, L_0117D808; 1 drivers
+v01172A48_0 .net *"_s304", 0 0, L_0117D488; 1 drivers
+v011721B0_0 .net *"_s306", 0 0, L_0117D6F0; 1 drivers
+v01172260_0 .net *"_s308", 0 0, L_0117D4C0; 1 drivers
+v01172B50_0 .net *"_s310", 0 0, L_0117D5D8; 1 drivers
+v01172BA8_0 .net *"_s312", 0 0, L_0117D2C8; 1 drivers
+v01172D60_0 .net *"_s314", 0 0, L_0117D258; 1 drivers
+v01172D08_0 .net *"_s316", 0 0, L_0117D648; 1 drivers
+v01172C00_0 .net *"_s318", 0 0, L_0117D760; 1 drivers
+v01172C58_0 .net *"_s32", 0 0, L_01179D60; 1 drivers
+v01172E10_0 .net *"_s320", 0 0, C4<0>; 1 drivers
+v01172F70_0 .net *"_s322", 0 0, C4<1>; 1 drivers
+v01172E68_0 .net *"_s324", 0 0, L_01177838; 1 drivers
+v01172CB0_0 .net *"_s328", 0 0, L_0117D290; 1 drivers
+v01172F18_0 .net *"_s330", 0 0, L_0117D3E0; 1 drivers
+v01172DB8_0 .net *"_s332", 0 0, L_0117D450; 1 drivers
+v01172FC8_0 .net *"_s334", 0 0, L_0117E938; 1 drivers
+v01172EC0_0 .net *"_s336", 0 0, L_0117E4A0; 1 drivers
+v011732C0_0 .net *"_s338", 0 0, L_0117E858; 1 drivers
+v01173630_0 .net *"_s34", 0 0, L_01179A88; 1 drivers
+v01173160_0 .net *"_s340", 0 0, L_0117E5B8; 1 drivers
+v01173210_0 .net *"_s342", 0 0, L_0117E580; 1 drivers
+v01173688_0 .net *"_s344", 0 0, L_0117EB68; 1 drivers
+v01173B00_0 .net *"_s346", 0 0, L_0117E900; 1 drivers
+v01173AA8_0 .net *"_s348", 0 0, L_0117E660; 1 drivers
+v01173420_0 .net *"_s350", 0 0, L_0117EA50; 1 drivers
+v011735D8_0 .net *"_s352", 0 0, L_0117EAF8; 1 drivers
+v01173A50_0 .net *"_s354", 0 0, L_0117E4D8; 1 drivers
+v01173478_0 .net *"_s356", 0 0, L_0117E698; 1 drivers
+v011736E0_0 .net *"_s358", 0 0, L_0117E510; 1 drivers
+v01173948_0 .net *"_s36", 0 0, L_01179DD0; 1 drivers
+v011739A0_0 .net *"_s360", 0 0, L_0117E7B0; 1 drivers
+v011734D0_0 .net *"_s362", 0 0, L_0117E970; 1 drivers
+v01173738_0 .net *"_s364", 0 0, L_0117EA18; 1 drivers
+v01173058_0 .net *"_s366", 0 0, L_0117F038; 1 drivers
+v01173528_0 .net *"_s368", 0 0, L_0117EBA0; 1 drivers
+v011730B0_0 .net *"_s370", 0 0, L_0117F000; 1 drivers
+v01173580_0 .net *"_s372", 0 0, L_0117EFC8; 1 drivers
+v01173108_0 .net *"_s374", 0 0, L_0117F0A8; 1 drivers
+v011739F8_0 .net *"_s376", 0 0, L_0117F188; 1 drivers
+v011731B8_0 .net *"_s378", 0 0, L_0117F118; 1 drivers
+v01173790_0 .net *"_s38", 0 0, L_01179900; 1 drivers
+v011737E8_0 .net *"_s380", 0 0, L_0117ED60; 1 drivers
+v01173840_0 .net *"_s382", 0 0, L_0117F1C0; 1 drivers
+v01173268_0 .net *"_s384", 0 0, L_0117F1F8; 1 drivers
+v01173898_0 .net *"_s386", 0 0, C4<0>; 1 drivers
+v01173318_0 .net *"_s388", 0 0, C4<1>; 1 drivers
+v01173370_0 .net *"_s390", 0 0, L_011777E0; 1 drivers
+v011738F0_0 .net *"_s394", 0 0, L_0117ECF0; 1 drivers
+v011733C8_0 .net *"_s396", 0 0, L_0117EC80; 1 drivers
+v01173D68_0 .net *"_s398", 0 0, L_0117ED28; 1 drivers
+v01173D10_0 .net *"_s40", 0 0, L_01179B68; 1 drivers
+v01173BB0_0 .net *"_s400", 0 0, L_0117F428; 1 drivers
+v01173E70_0 .net *"_s402", 0 0, L_0117F2A0; 1 drivers
+v01173F20_0 .net *"_s404", 0 0, L_0117F348; 1 drivers
+v01173C08_0 .net *"_s406", 0 0, L_0117F3B8; 1 drivers
+v01173FD0_0 .net *"_s408", 0 0, L_011805E0; 1 drivers
+v01173C60_0 .net *"_s410", 0 0, L_01180260; 1 drivers
+v01173EC8_0 .net *"_s412", 0 0, L_011801F0; 1 drivers
+v01173CB8_0 .net *"_s414", 0 0, L_01180110; 1 drivers
+v01173F78_0 .net *"_s416", 0 0, L_011804C8; 1 drivers
+v01173B58_0 .net *"_s418", 0 0, L_01180378; 1 drivers
+v01173DC0_0 .net *"_s42", 0 0, L_01179D98; 1 drivers
+v01173E18_0 .net *"_s420", 0 0, L_011800D8; 1 drivers
+v01174858_0 .net *"_s422", 0 0, L_01180148; 1 drivers
+v01174598_0 .net *"_s424", 0 0, L_011806F8; 1 drivers
+v01174A68_0 .net *"_s426", 0 0, L_01180538; 1 drivers
+v011744E8_0 .net *"_s428", 0 0, L_01180618; 1 drivers
+v01174D80_0 .net *"_s430", 0 0, L_011806C0; 1 drivers
+v01174540_0 .net *"_s432", 0 0, L_011803E8; 1 drivers
+v011745F0_0 .net *"_s434", 0 0, L_01180228; 1 drivers
+v01174330_0 .net *"_s436", 0 0, L_01180298; 1 drivers
+v01174DD8_0 .net *"_s438", 0 0, L_01180730; 1 drivers
+v01174C20_0 .net *"_s44", 0 0, L_01179C48; 1 drivers
+v01174648_0 .net *"_s440", 0 0, L_01180420; 1 drivers
+v011746A0_0 .net *"_s442", 0 0, L_01180998; 1 drivers
+v011746F8_0 .net *"_s444", 0 0, C4<0>; 1 drivers
+v01174750_0 .net *"_s446", 0 0, C4<1>; 1 drivers
+v011748B0_0 .net *"_s448", 0 0, L_011776D8; 1 drivers
+v011747A8_0 .net *"_s46", 0 0, L_01179D28; 1 drivers
+v01174800_0 .net *"_s48", 0 0, L_01179E08; 1 drivers
+v01174388_0 .net *"_s50", 0 0, L_01179938; 1 drivers
+v01174B70_0 .net *"_s52", 0 0, L_01179EB0; 1 drivers
+v011743E0_0 .net *"_s54", 0 0, L_01179EE8; 1 drivers
+v01174438_0 .net *"_s56", 0 0, C4<0>; 1 drivers
+v01174BC8_0 .net *"_s58", 0 0, C4<1>; 1 drivers
+v01174908_0 .net *"_s60", 0 0, L_011773C0; 1 drivers
+v01174960_0 .net *"_s64", 0 0, L_0117A140; 1 drivers
+v011749B8_0 .net *"_s66", 0 0, L_0117A4C0; 1 drivers
+v01174490_0 .net *"_s68", 0 0, L_0117A098; 1 drivers
+v01174A10_0 .net *"_s70", 0 0, L_0117A6B8; 1 drivers
+v01174AC0_0 .net *"_s72", 0 0, L_0117A028; 1 drivers
+v01174B18_0 .net *"_s74", 0 0, L_0117A338; 1 drivers
+v01174D28_0 .net *"_s76", 0 0, L_0117A488; 1 drivers
+v01174C78_0 .net *"_s78", 0 0, L_0117A3A8; 1 drivers
+v01174CD0_0 .net *"_s80", 0 0, L_0117A1B0; 1 drivers
+v01175510_0 .net *"_s82", 0 0, L_0117A4F8; 1 drivers
+v01174E88_0 .net *"_s84", 0 0, L_0117A2C8; 1 drivers
+v011753B0_0 .net *"_s86", 0 0, L_0117A5A0; 1 drivers
+v011752A8_0 .net *"_s88", 0 0, L_0117A290; 1 drivers
+v011750F0_0 .net *"_s90", 0 0, L_0117A418; 1 drivers
+v01175568_0 .net *"_s92", 0 0, L_0117A1E8; 1 drivers
+v01174FE8_0 .net *"_s94", 0 0, L_0117A258; 1 drivers
+v011758D8_0 .net *"_s96", 0 0, L_0117A728; 1 drivers
+v01175300_0 .net *"_s98", 0 0, L_0117A760; 1 drivers
+v01175408_0 .alias "hex_in", 3 0, v01176708_0;
+v01174E30_0 .alias "seg", 6 0, v01176760_0;
+L_01177C58 .part v01175BF0_0, 3, 1;
+L_011771B0 .part v01175BF0_0, 2, 1;
+L_01177C00 .part v01175BF0_0, 1, 1;
+L_011774C8 .part v01175BF0_0, 0, 1;
+L_01177628 .part/pv L_011773C0, 0, 1, 7;
+L_011773C0 .functor MUXZ 1, C4<1>, C4<0>, L_01179EE8, C4<>;
+L_01177520 .part/pv L_01177730, 1, 1, 7;
+L_01177730 .functor MUXZ 1, C4<1>, C4<0>, L_0117A9B8, C4<>;
+L_011772B8 .part/pv L_01177578, 2, 1, 7;
+L_01177578 .functor MUXZ 1, C4<1>, C4<0>, L_0117BB08, C4<>;
+L_01177940 .part/pv L_01177788, 3, 1, 7;
+L_01177788 .functor MUXZ 1, C4<1>, C4<0>, L_0117CEB8, C4<>;
+L_011775D0 .part/pv L_01177838, 4, 1, 7;
+L_01177838 .functor MUXZ 1, C4<1>, C4<0>, L_0117D760, C4<>;
+L_01177310 .part/pv L_011777E0, 5, 1, 7;
+L_011777E0 .functor MUXZ 1, C4<1>, C4<0>, L_0117F1F8, C4<>;
+L_01177680 .part/pv L_011776D8, 6, 1, 7;
+L_011776D8 .functor MUXZ 1, C4<1>, C4<0>, L_01180998, C4<>;
+    .scope S_0113B0F0;
+T_0 ;
+    %wait E_01137EC0;
+    %load/v 8, v01175E58_0, 1;
+    %jmp/0xz  T_0.0, 8;
+    %ix/load 0, 4, 0;
+    %assign/v0 v01175BF0_0, 0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/v 8, v011755C0_0, 4;
+    %ix/load 0, 4, 0;
+    %assign/v0 v01175BF0_0, 0, 8;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_0113AA08;
+T_1 ;
+    %delay 5000, 0;
+    %load/v 8, v011766B0_0, 1;
+    %inv 8, 1;
+    %set/v v011766B0_0, 8, 1;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0113AA08;
+T_2 ;
+    %vpi_call 2 22 "$dumpfile", "counter_7seg.vcd";
+    %vpi_call 2 23 "$dumpvars", 1'sb0, S_0113AA08;
+    %set/v v011766B0_0, 0, 1;
+    %set/v v011769C8_0, 1, 1;
+    %set/v v01176AD0_0, 0, 1;
+    %wait E_01137EC0;
+    %delay 1000, 0;
+    %vpi_call 2 30 "$display", "Time=%0t ns | Reset=1 | Count=%h (%b) | seg=%b (0x%h)", $time, v01176708_0, v01176708_0, v01176760_0, v01176760_0;
+    %set/v v011769C8_0, 0, 1;
+    %set/v v01176AD0_0, 1, 1;
+    %movi 8, 17, 6;
+T_2.0 %cmp/s 0, 8, 6;
+    %jmp/0xz T_2.1, 5;
+    %add 8, 1, 6;
+    %wait E_01137EC0;
+    %delay 1000, 0;
+    %vpi_call 2 37 "$display", "Time=%0t ns | RUN=1   | Count=%h (%b) | seg=%b (0x%h)", $time, v01176708_0, v01176708_0, v01176760_0, v01176760_0;
+    %jmp T_2.0;
+T_2.1 ;
+    %set/v v01176AD0_0, 0, 1;
+    %movi 8, 3, 3;
+T_2.2 %cmp/s 0, 8, 3;
+    %jmp/0xz T_2.3, 5;
+    %add 8, 1, 3;
+    %wait E_01137EC0;
+    %delay 1000, 0;
+    %vpi_call 2 43 "$display", "Time=%0t ns | HOLD=0  | Count=%h (%b) | seg=%b (0x%h)", $time, v01176708_0, v01176708_0, v01176760_0, v01176760_0;
+    %jmp T_2.2;
+T_2.3 ;
+    %set/v v01176AD0_0, 1, 1;
+    %movi 8, 2, 3;
+T_2.4 %cmp/s 0, 8, 3;
+    %jmp/0xz T_2.5, 5;
+    %add 8, 1, 3;
+    %wait E_01137EC0;
+    %delay 1000, 0;
+    %vpi_call 2 49 "$display", "Time=%0t ns | RUN=1   | Count=%h (%b) | seg=%b (0x%h)", $time, v01176708_0, v01176708_0, v01176760_0, v01176760_0;
+    %jmp T_2.4;
+T_2.5 ;
+    %vpi_call 2 52 "$finish";
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 6;
+    "N/A";
+    "<interactive>";
+    "tb_top_counter_7seg.v";
+    "top_counter_7seg.v";
+    "run_hold_counter.v";
+    "hex_to_7seg.v";

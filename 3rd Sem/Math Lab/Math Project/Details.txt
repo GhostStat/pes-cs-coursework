@@ -1,0 +1,25 @@
+Mini Project – Experiential Learning Level 2 (Orange Problem)
+As part of Experiential Learning Level 2 (Orange Problem), a Mini Project will be conducted and evaluated.
+
+The objective of the mini project is to develop a Python-based application that demonstrates the application of Mathematical and Linear Algebra concepts in Artificial Intelligence, Data Science, or other relevant Computer Science applications.
+
+Project Details
+Students should form a team of 4 members.
+Each team must propose and submit a unique project title.
+The same application should not be repeated within a section.
+The mini project should be completed as per the guidelines provided in the Drive folder.
+The mini project will be evaluated for 10 marks and scaled to 5 marks as part of the course evaluation.
+Project demonstrations and viva will be conducted on 7th, 8th, and 9th October 2026.
+Instructions to Students
+Students are requested to:
+
+Go through the CW problems and solutions regularly.
+Practice and complete the CW problems discussed in class.
+Carefully read the Mini Project Guidelines and Sample Application before finalizing the project title.
+Ensure that the proposed project demonstrates the practical application of relevant Mathematical and Linear Algebra concepts.
+Avoid repeating applications already selected by other teams in the section.
+The reference materials provided in the Drive folder may also be used to understand Computer Science-based applications and Python programming related to Mathematical Foundations, Linear Algebra, AI, and Data Science.
+
+Please make effective use of the shared resources and ensure that the mini project is completed as per the given guidelines.
+
+All the best for your Mini Project!

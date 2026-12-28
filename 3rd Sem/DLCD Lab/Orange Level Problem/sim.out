@@ -1,0 +1,181 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision - 12;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01112680 .scope module, "tb_traffic_light_fsm" "tb_traffic_light_fsm" 2 3;
+ .timescale -9 -12;
+v0114D130_0 .var "clk", 0 0;
+v0114D188_0 .var/i "errors", 31 0;
+v0114CC60 .array "expected_seq", 5 0, 2 0;
+v0114D1E0_0 .net "green", 0 0, L_0114E750; 1 drivers
+v0114D238_0 .var/i "i", 31 0;
+v0114CD10_0 .net "red", 0 0, L_01269238; 1 drivers
+v0114D290_0 .var "reset", 0 0;
+v0114DC58_0 .net "yellow", 0 0, L_0114E8A0; 1 drivers
+S_01112F00 .scope module, "uut" "traffic_light_fsm" 2 15, 3 1, S_01112680;
+ .timescale 0 0;
+L_012692E0 .functor NOT 1, L_0114D7E0, C4<0>, C4<0>, C4<0>;
+L_01269040 .functor NOT 1, L_0114DE10, C4<0>, C4<0>, C4<0>;
+L_01269120 .functor AND 1, L_012692E0, L_01269040, C4<1>, C4<1>;
+L_01269158 .functor NOT 1, L_0114D6D8, C4<0>, C4<0>, C4<0>;
+L_01269190 .functor NOT 1, L_0114DE68, C4<0>, C4<0>, C4<0>;
+L_01269238 .functor AND 1, L_01269158, L_01269190, C4<1>, C4<1>;
+L_0114E6E0 .functor NOT 1, L_0114D520, C4<0>, C4<0>, C4<0>;
+L_0114E750 .functor AND 1, L_0114E6E0, L_0114D8E8, C4<1>, C4<1>;
+L_0114E7C0 .functor NOT 1, L_0114DEC0, C4<0>, C4<0>, C4<0>;
+L_0114E8A0 .functor AND 1, L_0114DA48, L_0114E7C0, C4<1>, C4<1>;
+v01268898_0 .net "D0", 0 0, L_01269120; 1 drivers
+v01114FD8_0 .net "D1", 0 0, L_0114DB50; 1 drivers
+v01115030_0 .var "S", 1 0;
+v01269F80_0 .net *"_s13", 0 0, L_0114D6D8; 1 drivers
+v01269FD8_0 .net *"_s14", 0 0, L_01269158; 1 drivers
+v01268718_0 .net *"_s17", 0 0, L_0114DE68; 1 drivers
+v01268770_0 .net *"_s18", 0 0, L_01269190; 1 drivers
+v0114D398_0 .net *"_s23", 0 0, L_0114D520; 1 drivers
+v0114CEC8_0 .net *"_s24", 0 0, L_0114E6E0; 1 drivers
+v0114CCB8_0 .net *"_s27", 0 0, L_0114D8E8; 1 drivers
+v0114D2E8_0 .net *"_s3", 0 0, L_0114D7E0; 1 drivers
+v0114CDC0_0 .net *"_s31", 0 0, L_0114DA48; 1 drivers
+v0114CE70_0 .net *"_s33", 0 0, L_0114DEC0; 1 drivers
+v0114CE18_0 .net *"_s34", 0 0, L_0114E7C0; 1 drivers
+v0114D0D8_0 .net *"_s4", 0 0, L_012692E0; 1 drivers
+v0114D340_0 .net *"_s7", 0 0, L_0114DE10; 1 drivers
+v0114CF20_0 .net *"_s8", 0 0, L_01269040; 1 drivers
+v0114CF78_0 .net "clk", 0 0, v0114D130_0; 1 drivers
+v0114CFD0_0 .alias "green", 0 0, v0114D1E0_0;
+v0114D028_0 .alias "red", 0 0, v0114CD10_0;
+v0114D080_0 .net "reset", 0 0, v0114D290_0; 1 drivers
+v0114CD68_0 .alias "yellow", 0 0, v0114DC58_0;
+E_01267A10 .event posedge, v0114CF78_0;
+L_0114DB50 .part v01115030_0, 0, 1;
+L_0114D7E0 .part v01115030_0, 1, 1;
+L_0114DE10 .part v01115030_0, 0, 1;
+L_0114D6D8 .part v01115030_0, 1, 1;
+L_0114DE68 .part v01115030_0, 0, 1;
+L_0114D520 .part v01115030_0, 1, 1;
+L_0114D8E8 .part v01115030_0, 0, 1;
+L_0114DA48 .part v01115030_0, 1, 1;
+L_0114DEC0 .part v01115030_0, 0, 1;
+    .scope S_01112F00;
+T_0 ;
+    %wait E_01267A10;
+    %load/v 8, v0114D080_0, 1;
+    %jmp/0xz  T_0.0, 8;
+    %ix/load 0, 2, 0;
+    %assign/v0 v01115030_0, 0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/v 8, v01268898_0, 1;
+    %load/v 9, v01114FD8_0, 1;
+    %ix/load 0, 2, 0;
+    %assign/v0 v01115030_0, 0, 8;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_01112680;
+T_1 ;
+    %set/v v0114D188_0, 0, 32;
+    %end;
+    .thread T_1;
+    .scope S_01112680;
+T_2 ;
+    %delay 5000, 0;
+    %load/v 8, v0114D130_0, 1;
+    %inv 8, 1;
+    %set/v v0114D130_0, 8, 1;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_01112680;
+T_3 ;
+    %vpi_call 2 26 "$dumpfile", "traffic_light.vcd";
+    %vpi_call 2 27 "$dumpvars", 1'sb0, S_01112680;
+    %movi 8, 4, 3;
+   %ix/load 1, 0, 0;
+   %ix/load 3, 0, 0;
+   %set/av v0114CC60, 8, 3;
+    %movi 8, 2, 3;
+   %ix/load 1, 0, 0;
+   %ix/load 3, 1, 0;
+   %set/av v0114CC60, 8, 3;
+    %movi 8, 1, 3;
+   %ix/load 1, 0, 0;
+   %ix/load 3, 2, 0;
+   %set/av v0114CC60, 8, 3;
+    %movi 8, 4, 3;
+   %ix/load 1, 0, 0;
+   %ix/load 3, 3, 0;
+   %set/av v0114CC60, 8, 3;
+    %movi 8, 2, 3;
+   %ix/load 1, 0, 0;
+   %ix/load 3, 4, 0;
+   %set/av v0114CC60, 8, 3;
+    %movi 8, 1, 3;
+   %ix/load 1, 0, 0;
+   %ix/load 3, 5, 0;
+   %set/av v0114CC60, 8, 3;
+    %set/v v0114D130_0, 0, 1;
+    %set/v v0114D290_0, 1, 1;
+    %wait E_01267A10;
+    %delay 1000, 0;
+    %set/v v0114D290_0, 0, 1;
+    %set/v v0114D238_0, 0, 32;
+T_3.0 ;
+    %load/v 8, v0114D238_0, 32;
+   %cmpi/s 8, 6, 32;
+    %jmp/0xz T_3.1, 5;
+    %load/v 8, v0114DC58_0, 1;
+    %load/v 9, v0114D1E0_0, 1;
+    %load/v 10, v0114CD10_0, 1;
+    %ix/getv/s 3, v0114D238_0;
+    %load/av 11, v0114CC60, 3;
+    %cmp/u 8, 11, 3;
+    %inv 6, 1;
+    %jmp/0xz  T_3.2, 6;
+    %load/v 8, v0114DC58_0, 1;
+    %load/v 9, v0114D1E0_0, 1;
+    %load/v 10, v0114CD10_0, 1;
+    %vpi_call 2 43 "$display", "FAIL at Cycle %0d: got %b, expected %b", v0114D238_0, T<8,3,u>, &A<v0114CC60, v0114D238_0 >;
+    %load/v 8, v0114D188_0, 32;
+    %mov 40, 39, 1;
+    %addi 8, 1, 33;
+    %set/v v0114D188_0, 8, 32;
+    %jmp T_3.3;
+T_3.2 ;
+    %load/v 8, v0114DC58_0, 1;
+    %load/v 9, v0114D1E0_0, 1;
+    %load/v 10, v0114CD10_0, 1;
+    %vpi_call 2 46 "$display", "PASS at Cycle %0d: S=%b, RGY=%b", v0114D238_0, v01115030_0, T<8,3,u>;
+T_3.3 ;
+    %wait E_01267A10;
+    %delay 1000, 0;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v0114D238_0, 32;
+    %set/v v0114D238_0, 8, 32;
+    %jmp T_3.0;
+T_3.1 ;
+    %load/v 8, v0114DC58_0, 1;
+    %load/v 9, v0114D1E0_0, 1;
+    %load/v 10, v0114CD10_0, 1;
+    %cmpi/u 8, 4, 3;
+    %mov 8, 6, 1;
+    %load/v 9, v0114D188_0, 32;
+    %cmpi/u 9, 0, 32;
+    %mov 9, 4, 1;
+    %and 8, 9, 1;
+    %jmp/0xz  T_3.4, 8;
+    %vpi_call 2 52 "$display", "SUCCESS: Verified 2+ full RED-GREEN-YELLOW cycles with 0 errors.";
+    %jmp T_3.5;
+T_3.4 ;
+    %vpi_call 2 54 "$display", "FAILURE: %0d errors detected.", v0114D188_0;
+T_3.5 ;
+    %vpi_call 2 56 "$finish";
+    %end;
+    .thread T_3;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_traffic_light_fsm.v";
+    "traffic_light_fsm.v";
